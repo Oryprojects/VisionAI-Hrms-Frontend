@@ -1,7 +1,5 @@
-const hostname = window.location.hostname;
-const BASE_URL = (hostname === 'localhost' || hostname === '127.0.0.1')
-    ? "http://localhost:8080"
-    : "";
+// Backend origin. Empty means same origin; set VITE_API_URL to point elsewhere.
+const BASE_URL = import.meta.env.VITE_API_URL || "";
 
 /**
  * Decode a JWT and report whether it is expired.
