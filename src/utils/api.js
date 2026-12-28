@@ -1,5 +1,7 @@
-// Backend origin. Empty means same origin; set VITE_API_URL to point elsewhere.
-const BASE_URL = import.meta.env.VITE_API_URL || "";
+// Backend origin: VITE_API_URL if set, otherwise the local backend on localhost, otherwise same origin
+const hostname = window.location.hostname;
+const BASE_URL = import.meta.env.VITE_API_URL
+    || ((hostname === "localhost" || hostname === "127.0.0.1") ? "http://localhost:8080" : "");
 
 /**
  * Decode a JWT and report whether it is expired.
