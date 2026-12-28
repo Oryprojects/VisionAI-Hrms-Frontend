@@ -323,7 +323,7 @@ export default function HrCandidatesPage() {
                           </td>
                           <td className="py-5 px-6">
                             <span className="text-xs font-bold text-brand-text/40 group-hover:text-brand-text transition-colors underline decoration-brand-blue/5 decoration-2 underline-offset-4 line-clamp-1">
-                              {emp.corporateEmail || "await@provisioning.org"}
+                              {emp.corporateEmail || "Not assigned"}
                             </span>
                           </td>
                           <td className="py-5 px-8 text-center" onClick={(e) => e.stopPropagation()}>

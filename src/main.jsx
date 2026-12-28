@@ -7,18 +7,15 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import './index.css'
 import App from './App.jsx'
 
-// Global fetch interceptor to automatically route localhost API calls to the dynamic k3s API URL
+// Global fetch interceptor: routes localhost API calls to the configured backend URL
+const LOCAL_API = 'http://localhost:8080';
 const originalFetch = window.fetch;
-window.fetch = async function(url, options) {
-    if (typeof url === 'string' && url.includes('http://localhost:8080')) {
-        const hostname = window.location.hostname;
-        const replaceDomain = (hostname === 'localhost' || hostname === '127.0.0.1') 
-            ? "http://localhost:8080" 
-            : ""; // Use relative path in production
-        url = url.replace('http://localhost:8080', replaceDomain);
+window.fetch = function (url, options) {
+    if (typeof url === 'string' && url.startsWith(LOCAL_API)) {
+        const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+        url = url.replace(LOCAL_API, import.meta.env.VITE_API_URL || (isLocal ? LOCAL_API : ''));
     }
-    // Also support Request objects if passing them
-    return originalFetch.apply(this, arguments);
+    return originalFetch.call(this, url, options);
 };
 
 createRoot(document.getElementById('root')).render(
