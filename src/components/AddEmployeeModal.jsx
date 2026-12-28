@@ -63,6 +63,7 @@ export default function AddEmployeeModal({ open, onClose, onEmployeeCreated }) {
     const [userCreateLoading, setUserCreateLoading] = useState(false);
     const [userCreateError, setUserCreateError] = useState("");
     const [userCreated, setUserCreated] = useState(false);
+    const [defaultPassword, setDefaultPassword] = useState("");
 
     const [userForm, setUserForm] = useState({
         username: "",
@@ -91,6 +92,14 @@ export default function AddEmployeeModal({ open, onClose, onEmployeeCreated }) {
     // Remove auto-generation — User must manually enter Company ID and Corporate Email
 
     // Reset form when modal opens/closes
+    // The default password is configured on the server
+    useEffect(() => {
+        api("/api/employees/default-password")
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => setDefaultPassword(data?.password || ""))
+            .catch(() => setDefaultPassword(""));
+    }, []);
+
     useEffect(() => {
         if (open) {
             setStep(1);
@@ -724,7 +733,7 @@ export default function AddEmployeeModal({ open, onClose, onEmployeeCreated }) {
                                         <svg className="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                                         <span className="text-xs font-bold text-amber-900">Default Password</span>
                                     </div>
-                                    <span className="text-xs font-bold text-amber-900">Sent to the employee by email</span>
+                                    <code className="px-2.5 py-1 bg-white border border-amber-300 rounded text-xs font-bold text-amber-900 font-mono">{defaultPassword || "Sent by email"}</code>
                                 </div>
 
                                 {userCreated ? (
